@@ -1,0 +1,14 @@
+<!--pages/statistics/statistics.wxml-->
+<view class="container">
+ 
+
+  <view class="chart-card">
+    <view class="chart-title">病虫害分布</view>
+    <image class="chart-img" src="{{chartUrls.distribution}}" mode="aspectFit"></image>
+  </view>
+
+  <view class="chart-card">
+    <view class="chart-title">识别趋势(近7天)</view>
+    <image class="chart-img" src="{{chartUrls.trend}}" mode="aspectFit"></image>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+/* app.wxss - 全局样式 */
+
+/* iconfont 引入 - 请先在 iconfont.cn 创建项目并下载字体文件 */
+@import './assets/iconfont.wxss';
+
+/* 全局变量 */
+page {
+  --primary-color: #2E7D32;
+  --secondary-color: #4CAF50;
+  --text-color: #333;
+  --text-light: #666;
+  --bg-color: #f5f5f5;
+  --white: #fff;
+}
+
+/* 全局页面容器 */
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+/* 通用按钮样式 */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 10rpx;
+  padding: 20rpx 40rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+/* 安全区域适配 */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

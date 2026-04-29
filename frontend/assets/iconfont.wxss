@@ -1,0 +1,35 @@
+/**
+ * iconfont 阿里巴巴矢量图标库
+ * 
+ * 使用方法：
+ * 1. 打开 https://www.iconfont.cn/ 并登录
+ * 2. 搜索需要的图标并加入购物车
+ * 3. 创建新项目，将图标添加至项目
+ * 4. 下载项目，选择 "Font class" 方式
+ * 5. 解压后，用下载的 iconfont.css 内容替换下方代码
+ * 6. 确保 iconfont.ttf 文件放在同目录下
+ */
+
+/* 临时方案：使用 base64 内联字体（需要手动添加）*/
+/* 建议从 iconfont.cn 下载真正的字体文件 */
+
+/* 以下是占位符样式，编译不会报错 */
+@font-face {
+  font-family: "iconfont";
+  src: url('./iconfont.ttf') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* TabBar 图标 - 这些类名需要与下载的 iconfont 项目一致 */
+.icon-zhuyuan:before { content: "\e8b4"; }
+.icon-zhaopian:before { content: "\e7c5"; }
+.icon-shijian:before { content: "\e8c9"; }
+.icon-peizhi:before { content: "\e8b3"; }
+.icon-tongji:before { content: "\e8b1"; }

@@ -1,0 +1,44 @@
+<!--pages/training/training.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="card-title">模型训练</view>
+    <view class="card-desc">重新训练模型以提升识别精度</view>
+    <view class="form">
+      <view class="form-item">
+        <text class="label">模型选择</text>
+        <picker range="{{modelOptions}}" range-key="name" bindchange="onModelChange">
+          <view class="picker">{{selectedModel.name}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">训练轮数</text>
+        <slider min="10" max="200" value="{{epochs}}" show-value bindchange="onEpochsChange"/>
+      </view>
+      <view class="form-item">
+        <text class="label">图像尺寸</text>
+        <picker range="{{imageSizes}}" bindchange="onImageSizeChange">
+          <view class="picker">{{imageSize}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">批次大小</text>
+        <slider min="8" max="64" step="8" value="{{batchSize}}" show-value bindchange="onBatchSizeChange"/>
+      </view>
+    </view>
+    <button class="btn-start" bindtap="startTraining" loading="{{training}}" disabled="{{training}}">
+      {{training ? '训练中...' : '开始训练'}}
+    </button>
+  </view>
+
+  <view class="card" wx:if="{{currentTraining}}">
+    <view class="card-title">训练状态</view>
+    <view class="status-item">
+      <text class="status-label">状态:</text>
+      <text class="status-value {{currentTraining.status}}">{{currentTraining.status}}</text>
+    </view>
+    <view class="status-item" wx:if="{{currentTraining.final_accuracy}}">
+      <text class="status-label">准确率:</text>
+      <text class="status-value">{{currentTraining.accuracy_percent}}</text>
+    </view>
+  </view>
+</view>

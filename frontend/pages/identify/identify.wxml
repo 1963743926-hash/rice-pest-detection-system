@@ -1,0 +1,49 @@
+<!--pages/identify/identify.wxml-->
+<view class="container">
+  <view class="identify-box">
+    <view class="image-box" bindtap="chooseImage">
+      <image wx:if="{{imagePath}}" class="preview-image" src="{{imagePath}}" mode="aspectFit"></image>
+      <view wx:else class="upload-placeholder">
+        <text class="text">点击上传水稻图片</text>
+      </view>
+    </view>
+
+    <button class="btn-identify" bindtap="startIdentify" loading="{{loading}}">
+      {{loading ? '识别中...' : '开始识别'}}
+    </button>
+  </view>
+
+  <!-- 识别结果 -->
+  <view class="result-box" wx:if="{{result}}">
+    <view class="result-header">
+      <text class="result-title">识别结果</text>
+      <text class="confidence">{{result.confidence_percent}}</text>
+    </view>
+
+    <view class="result-content">
+      <view class="disease-name">{{result.class_name_cn}}</view>
+      <view class="disease-name-en">{{result.class_name_en}}</view>
+
+      <view class="result-item">
+        <text class="label">病害描述：</text>
+        <text class="value">{{result.description}}</text>
+      </view>
+
+      <view class="result-item remedy">
+        <text class="label">防治措施：</text>
+        <text class="value">{{result.remedy}}</text>
+      </view>
+    </view>
+
+    <view class="all-probs">
+      <text class="prob-title">全部类别概率</text>
+      <view class="prob-item" wx:for="{{result.all_predictions}}" wx:key="class_id">
+        <text class="prob-name">{{item.class_name_en}}</text>
+        <view class="prob-bar-bg">
+          <view class="prob-bar" style="width: {{item.confidence_width}}"></view>
+        </view>
+        <text class="prob-value">{{item.confidence_percent}}</text>
+      </view>
+    </view>
+  </view>
+</view>

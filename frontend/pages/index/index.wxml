@@ -1,0 +1,56 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="title">水稻病虫害识别系统</text>
+      <text class="subtitle">智能识别 · 科学防治</text>
+    </view>
+  </view>
+
+  <!-- 功能卡片 -->
+  <view class="cards">
+    <view class="card" bindtap="goToIdentify">
+      
+      <text class="card-title">拍照识别</text>
+      <text class="card-desc">上传水稻照片，快速识别病虫害</text>
+    </view>
+
+    <view class="card" bindtap="goToHistory">
+     
+      <text class="card-title">识别历史</text>
+      <text class="card-desc">查看历史识别记录和防治建议</text>
+    </view>
+
+    <view class="card" bindtap="goToTraining">
+     
+      <text class="card-title">模型训练</text>
+      <text class="card-desc">重新训练模型提升识别精度</text>
+    </view>
+
+    <view class="card" bindtap="goToStatistics">
+   
+      <text class="card-title">数据统计</text>
+      <text class="card-desc">可视化分析病虫害发展趋势</text>
+    </view>
+  </view>
+
+  <!-- 病虫害类别 -->
+  <view class="section">
+    <view class="section-title">支持的病虫害类别</view>
+    <scroll-view class="class-scroll" scroll-x="true">
+      <view class="class-tags">
+        <view class="class-tag" wx:for="{{diseaseClasses}}" wx:key="id">
+          {{item.name_cn}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text class="footer-text">基于YOLOv8深度学习模型</text>
+    <text class="footer-text">识别准确率高达98%+</text>
+  </view>
+</view>

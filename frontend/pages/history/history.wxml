@@ -1,0 +1,37 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab==0?'active':''}}" bindtap="switchTab" data-idx="0">识别记录</view>
+    <view class="tab {{currentTab==1?'active':''}}" bindtap="switchTab" data-idx="1">训练记录</view>
+  </view>
+
+  <view class="content">
+    <view wx:if="{{currentTab==0}}">
+      <view class="record-item" wx:for="{{historyList}}" wx:key="id">
+        <image class="record-img" src="{{item.image_path}}" mode="aspectFill"></image>
+        <view class="record-info">
+          <view class="record-name">{{item.image_name}}</view>
+          <view class="record-result">{{item.disease_class}}</view>
+          <view class="record-time">{{item.prediction_time}}</view>
+        </view>
+        <view class="record-conf">{{item.confidencePercent}}</view>
+      </view>
+      <view wx:if="{{historyList.length===0}}" class="empty">暂无识别记录</view>
+    </view>
+
+    <view wx:if="{{currentTab==1}}">
+      <view class="train-item" wx:for="{{trainList}}" wx:key="id">
+        <view class="train-header">
+          <text class="train-model">{{item.model_name}}</text>
+          <text class="train-status {{item.status}}">{{item.status}}</text>
+        </view>
+        <view class="train-info">
+          <text>轮数: {{item.epochs}}</text>
+          <text wx:if="{{item.final_accuracy}}">准确率: {{item.accuracyPercent}}</text>
+        </view>
+        <view class="train-time">{{item.start_time}}</view>
+      </view>
+      <view wx:if="{{trainList.length===0}}" class="empty">暂无训练记录</view>
+    </view>
+  </view>
+</view>
